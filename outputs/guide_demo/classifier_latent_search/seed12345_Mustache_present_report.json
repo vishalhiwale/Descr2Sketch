@@ -1,0 +1,40 @@
+{
+  "method": "classifier-guided latent optimization",
+  "generator": "frozen StyleGAN2-ADA FFHQ",
+  "classifier_checkpoint": "D:\\Major Project\\V2\\Data\\CelebA\\models\\all40_classifier\\celeba_all40_best.pt",
+  "attribute": "Mustache",
+  "target": "present",
+  "seed": 12345,
+  "steps": 10,
+  "device": "cuda",
+  "initial_probability": 6.578705506399274e-05,
+  "final_probability": 0.9099004864692688,
+  "target_score": 0.9099004864692688,
+  "initial_image": "D:\\Major Project\\FinalV\\outputs\\guide_demo\\classifier_latent_search\\seed12345_Mustache_present_before.png",
+  "edited_image": "D:\\Major Project\\FinalV\\outputs\\guide_demo\\classifier_latent_search\\seed12345_Mustache_present_after.png",
+  "history": [
+    {
+      "step": 1,
+      "loss": 9.629087448120117,
+      "target_probability": 0.0014040780952200294,
+      "latent_regularization": 0.0,
+      "image_l1": 0.0
+    },
+    {
+      "step": 5,
+      "loss": 0.6217965483665466,
+      "target_probability": 0.6816777586936951,
+      "latent_regularization": 0.005069391336292028,
+      "image_l1": 0.20956674218177795
+    },
+    {
+      "step": 10,
+      "loss": 0.16522181034088135,
+      "target_probability": 0.9099004864692688,
+      "latent_regularization": 0.015201340429484844,
+      "image_l1": 0.3372812271118164
+    }
+  ],
+  "elapsed_seconds": 59.49,
+  "limitations": "Optimizes a generated face from a random seed; this is not source-photo editing or identity-preserving inversion. Classifier probability is not proof of perceptual correctness."
+}

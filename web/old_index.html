@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinalV — Sketch Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1018;--panel:#131c28;--line:#283648;--muted:#98a9bc;--text:#edf4fb;--accent:#82d4c5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172738,#0b1018 55%);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif;color:var(--text)}
+header{padding:22px max(22px,calc((100vw - 1280px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:23px;font-weight:750;letter-spacing:.3px}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:13px}
+main{max-width:1280px;margin:26px auto;padding:0 20px;display:grid;grid-template-columns:360px 1fr;gap:22px}
+.panel{background:rgba(19,28,40,.94);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 16px 45px #0002}
+h2{font-size:17px;margin:0 0 12px}label{display:block;font-weight:600;font-size:13px;margin:14px 0 7px}textarea,input,select{width:100%;background:#0b131e;color:var(--text);border:1px solid #34475c;border-radius:10px;padding:12px;font:inherit;outline:none}textarea:focus,input:focus{border-color:var(--accent)}textarea{min-height:130px;resize:vertical}
+button{border:0;border-radius:10px;background:var(--accent);color:#06201e;padding:11px 14px;font-weight:750;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.secondary{background:#253649;color:var(--text);border:1px solid #3b5067}.row{display:flex;gap:9px;margin-top:12px}.row button{flex:1}.hint{font-size:12px;color:var(--muted);margin-top:9px}.status{margin-top:14px;padding:10px;border:1px solid var(--line);border-radius:10px;color:var(--muted);white-space:pre-wrap}.status.error{color:#ffb7b7;border-color:#754141}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 9px;font-size:12px;color:var(--muted)}
+.images{display:grid;grid-template-columns:1fr 1fr;gap:14px}.image-card{border:1px solid var(--line);border-radius:14px;padding:10px;min-width:0}.image-card h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 8px}.image-card img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#080d13;border-radius:9px}.image-card a{display:inline-block;margin-top:8px;color:var(--accent);font-size:12px;text-decoration:none}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.metric{border:1px solid var(--line);border-radius:12px;padding:10px}.metric strong{display:block;font-size:17px}.metric span{font-size:12px;color:var(--muted)}
+.history{margin-top:18px}.history ol{padding-left:20px;color:var(--muted);font-size:13px}.small{font-size:12px;color:var(--muted)}.status-line{display:flex;align-items:center;gap:8px}.dot{height:8px;width:8px;border-radius:50%;background:#e5bd67}.dot.ok{background:#82d4c5}
+@media(max-width:900px){main{grid-template-columns:1fr}.images{grid-template-columns:1fr 1fr}}@media(max-width:560px){.images{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}header{padding:18px}}
+</style></head><body>
+<header><div><div class="brand">FinalV <span>Sketch Studio</span></div><div class="sub">Description-guided composite generation and iterative editing</div></div><div class="status-line"><span id="healthDot" class="dot"></span><span id="healthText" class="small">Connecting to local model…</span></div></header>
+<main>
+<section class="panel">
+<h2>1. Describe a face</h2>
+<label for="prompt">Master description</label>
+<textarea id="prompt">A masculine-looking adult with an oval face, short side-parted wavy hair, and neutral expression</textarea>
+<label for="seed">Seed (optional; blank = new face)</label><input id="seed" type="number" placeholder="Random on each generation">
+<label for="steps">Conditioning steps</label><input id="steps" type="number" min="5" max="60" value="30">
+<div class="row"><button id="generate">Generate composite</button></div>
+<div class="hint">A new StyleGAN latent is sampled for each generation. A numeric seed reproduces the starting latent. Hair length and named styles may be parsed but are not fully controllable by current trained labels.</div>
+<hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+<h2>2. Refine the current face</h2>
+<label for="instruction">Additional description</label>
+<textarea id="instruction" style="min-height:90px" placeholder="e.g. make the chin wider, keep the eyes unchanged"></textarea>
+<div class="row"><button id="edit">Apply edit</button><button class="secondary" id="undo">Undo</button></div>
+<div id="status" class="status">Ready. Generate a face to begin.</div>
+<div class="history"><h2>Revision history</h2><ol id="history"><li>No revisions yet</li></ol></div>
+</section>
+<section class="panel">
+<div class="preview-head"><div><h2 style="margin:0">Your composite</h2><div id="sessionInfo" class="small">No active session</div></div><span class="pill" id="revisionPill">Revision —</span></div>
+<div class="images">
+<div class="image-card"><h3>Generated photo</h3><img id="photo" alt="Generated photo preview"><a id="photoLink" download>Open full resolution ↗</a></div>
+<div class="image-card"><h3>Refined pencil sketch</h3><img id="sketch" alt="Pencil sketch preview"><a id="sketchLink" download>Open full resolution ↗</a></div>
+<div class="image-card"><h3>Baseline sketch</h3><img id="baseline" alt="Baseline sketch preview"><a id="baselineLink" download>Open baseline ↗</a></div>
+<div class="image-card"><h3>Run information</h3><div id="runInfo" class="small">Generation metrics will appear here.</div></div>
+</div>
+<div class="meta"><div class="metric"><strong id="seedMetric">—</strong><span>Generation seed</span></div><div class="metric"><strong id="revisionMetric">—</strong><span>Current revision</span></div><div class="metric"><strong id="attributeMetric">—</strong><span>Recognized attributes</span></div></div>
+</section></main>
+<script>
+let current=null;const $=id=>document.getElementById(id);
+function setBusy(b){["generate","edit","undo"].forEach(id=>$(id).disabled=b)}
+function status(msg,error=false){$("status").textContent=msg;$("status").className="status"+(error?" error":"")}
+async function request(url,body){const r=await fetch(url,{method:body?"POST":"GET",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined});const d=await r.json().catch(()=>({detail:r.statusText}));if(!r.ok)throw Error(d.detail||"Request failed");return d}
+function imageUrl(u){return u?u+(u.includes("?")?"&":"?")+"t="+Date.now():""}
+function render(d){current=d;$("photo").src=imageUrl(d.photo_url);$("sketch").src=imageUrl(d.sketch_url);$("baseline").src=imageUrl(d.baseline_sketch_url);
+$("photoLink").href=d.photo_url;$("sketchLink").href=d.sketch_url;$("baselineLink").href=d.baseline_sketch_url;
+$("sessionInfo").textContent="Session "+d.session_id+" · "+(d.prompt||"");$("revisionPill").textContent="Revision "+d.revision;
+$("seedMetric").textContent=d.seed??"random";$("revisionMetric").textContent=d.revision;$("attributeMetric").textContent=Object.keys(d.recognized||{}).length;
+$("runInfo").textContent=JSON.stringify({recognized:d.recognized,presentation_requested:d.presentation_requested,defaults_used:d.defaults_used,hair_attributes:d.hair_attributes,metrics:d.metrics},null,2);
+$("history").innerHTML=(d.history||[]).map(h=>`<li><b>Rev ${h.revision}</b>: ${escapeHtml(h.instruction)}${h.changed?.length?" — "+escapeHtml(h.changed.join(", ")):""}</li>`).join("")||"<li>No revisions yet</li>"}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("generate").onclick=async()=>{setBusy(true);status("Loading/using FinalV and generating… this can take a while on the first run.");try{const seed=$("seed").value.trim();const d=await request("/api/generate",{prompt:$("prompt").value,seed:seed===""?null:Number(seed),steps:Number($("steps").value||30)});render(d);status("Composite generated. You can now apply edits to this same session.")}catch(e){status(e.message,true)}finally{setBusy(false)}};
+$("edit").onclick=async()=>{if(!current)return status("Generate a face first.",true);const instruction=$("instruction").value.trim();if(!instruction)return status("Enter a correction first.",true);setBusy(true);status("Applying edit to the current latent…");try{const d=await request(`/api/sessions/${current.session_id}/edit`,{instruction,steps:20});render(d);status("Edit saved as a new revision. If the result is not right, use Undo.");$("instruction").value=""}catch(e){status(e.message,true)}finally{setBusy(false)}};
+$("undo").onclick=async()=>{if(!current)return status("Generate a face first.",true);setBusy(true);try{render(await request(`/api/sessions/${current.session_id}/undo`,{}));status("Previous state restored as a new revision.")}catch(e){status(e.message,true)}finally{setBusy(false)}};
+request("/api/health").then(d=>{$("healthDot").className="dot ok";$("healthText").textContent="API ready · model "+(d.model_loaded?"loaded":"loads on first request")}).catch(()=>{$("healthText").textContent="API unavailable"});
+</script></body></html>

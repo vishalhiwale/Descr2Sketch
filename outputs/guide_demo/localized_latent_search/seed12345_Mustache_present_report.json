@@ -1,0 +1,247 @@
+{
+  "method": "ROI-constrained classifier-guided W+ latent search",
+  "status": "FAILED_ACCEPTANCE_GATES",
+  "note": "Numeric gates do not replace visual inspection. Composite keeps edits localized; classifier gain can still fail if candidate feature does not survive compositing.",
+  "generator": "frozen StyleGAN2-ADA FFHQ",
+  "classifier": "frozen CelebA all-40 ResNet-18",
+  "weights_updated": {
+    "generator": false,
+    "classifier": false,
+    "wplus_latent_only": true
+  },
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "attribute": "Mustache",
+  "target": "present",
+  "roi": "mustache",
+  "seed": 12345,
+  "probability_before": 6.578705506399274e-05,
+  "probability_after": 0.0005616435664705932,
+  "target_probability_gain": 0.0004958565114066005,
+  "best_uncomposited_candidate_probability": 0.8795475959777832,
+  "selected_candidate_step": 100,
+  "preservation_budget_passed": true,
+  "finalization": "soft-mask composite of highest classifier-score latent candidate; classifier probability re-evaluated on composite",
+  "minimum_probability_gain_passed": false,
+  "metrics": {
+    "global_l1_mean_0_2": 0.0028214366175234318,
+    "global_l1_mean_0_1": 0.0014107183087617159,
+    "inside_roi_l1_mean_0_2": 0.07791395485401154,
+    "outside_roi_l1_mean_0_2": 0.00030894827796146274,
+    "outside_roi_changed_fraction_gt_0_05": 0.001954403007403016,
+    "global_psnr_db": 40.396610260009766
+  },
+  "settings": {
+    "steps": 100,
+    "lr": 0.005,
+    "layers": [
+      8,
+      17
+    ],
+    "latent_reg": 0.08,
+    "outside_reg": 18.0,
+    "inside_reg": 0.05,
+    "max_outside_l1": 0.025,
+    "min_prob_gain": 0.03,
+    "truncation_psi": 0.7
+  },
+  "files": {
+    "before": "D:\\Major Project\\FinalV\\outputs\\guide_demo\\localized_latent_search\\seed12345_Mustache_present_before.png",
+    "after": "D:\\Major Project\\FinalV\\outputs\\guide_demo\\localized_latent_search\\seed12345_Mustache_present_after.png",
+    "comparison": "D:\\Major Project\\FinalV\\outputs\\guide_demo\\localized_latent_search\\seed12345_Mustache_present_comparison.png",
+    "roi_mask": "D:\\Major Project\\FinalV\\outputs\\guide_demo\\localized_latent_search\\seed12345_Mustache_present_roi.png",
+    "wplus": "D:\\Major Project\\FinalV\\outputs\\guide_demo\\localized_latent_search\\seed12345_Mustache_present_wplus.pt"
+  },
+  "history": [
+    {
+      "step": 1,
+      "loss": 9.629087448120117,
+      "target_probability": 0.00010167559230467305,
+      "target_bce": 9.629087448120117,
+      "outside_roi_l1": 0.010166558437049389,
+      "inside_roi_l1": 0.017753668129444122,
+      "within_preservation_budget": true
+    },
+    {
+      "step": 5,
+      "loss": 8.515508651733398,
+      "target_probability": 0.0003319450479466468,
+      "target_bce": 8.323691368103027,
+      "outside_roi_l1": 0.016047487035393715,
+      "inside_roi_l1": 0.022481052204966545,
+      "within_preservation_budget": true
+    },
+    {
+      "step": 10,
+      "loss": 7.2402262687683105,
+      "target_probability": 0.0012978980084881186,
+      "target_bce": 6.902769565582275,
+      "outside_roi_l1": 0.0192454531788826,
+      "inside_roi_l1": 0.03689713031053543,
+      "within_preservation_budget": true
+    },
+    {
+      "step": 15,
+      "loss": 6.154007434844971,
+      "target_probability": 0.004233785904943943,
+      "target_bce": 5.712759971618652,
+      "outside_roi_l1": 0.025026578456163406,
+      "inside_roi_l1": 0.04853903129696846,
+      "within_preservation_budget": false
+    },
+    {
+      "step": 20,
+      "loss": 5.121593475341797,
+      "target_probability": 0.012464659288525581,
+      "target_bce": 4.6039347648620605,
+      "outside_roi_l1": 0.02964506484568119,
+      "inside_roi_l1": 0.057255152612924576,
+      "within_preservation_budget": false
+    },
+    {
+      "step": 25,
+      "loss": 4.042349338531494,
+      "target_probability": 0.04046182706952095,
+      "target_bce": 3.442333698272705,
+      "outside_roi_l1": 0.033996641635894775,
+      "inside_roi_l1": 0.06847596168518066,
+      "within_preservation_budget": false
+    },
+    {
+      "step": 30,
+      "loss": 3.102323532104492,
+      "target_probability": 0.11167987436056137,
+      "target_bce": 2.375737428665161,
+      "outside_roi_l1": 0.0415349043905735,
+      "inside_roi_l1": 0.07863931357860565,
+      "within_preservation_budget": false
+    },
+    {
+      "step": 35,
+      "loss": 2.365799903869629,
+      "target_probability": 0.2536262571811676,
+      "target_bce": 1.5314873456954956,
+      "outside_roi_l1": 0.047444358468055725,
+      "inside_roi_l1": 0.09009861201047897,
+      "within_preservation_budget": false
+    },
+    {
+      "step": 40,
+      "loss": 1.808068871498108,
+      "target_probability": 0.45914340019226074,
+      "target_bce": 0.8622778654098511,
+      "outside_roi_l1": 0.05308850482106209,
+      "inside_roi_l1": 0.10793213546276093,
+      "within_preservation_budget": false
+    },
+    {
+      "step": 45,
+      "loss": 1.5393753051757812,
+      "target_probability": 0.6039189100265503,
+      "target_bce": 0.5489179491996765,
+      "outside_roi_l1": 0.05476483330130577,
+      "inside_roi_l1": 0.12209399044513702,
+      "within_preservation_budget": false
+    },
+    {
+      "step": 50,
+      "loss": 1.3581311702728271,
+      "target_probability": 0.7029436826705933,
+      "target_bce": 0.3739936649799347,
+      "outside_roi_l1": 0.0539332740008831,
+      "inside_roi_l1": 0.12106246501207352,
+      "within_preservation_budget": false
+    },
+    {
+      "step": 55,
+      "loss": 1.230464220046997,
+      "target_probability": 0.7536566257476807,
+      "target_bce": 0.2924349904060364,
+      "outside_roi_l1": 0.0510995015501976,
+      "inside_roi_l1": 0.11686863750219345,
+      "within_preservation_budget": false
+    },
+    {
+      "step": 60,
+      "loss": 1.1348037719726562,
+      "target_probability": 0.7804795503616333,
+      "target_bce": 0.2533018887042999,
+      "outside_roi_l1": 0.04805853217840195,
+      "inside_roi_l1": 0.11046832799911499,
+      "within_preservation_budget": false
+    },
+    {
+      "step": 65,
+      "loss": 1.0588622093200684,
+      "target_probability": 0.7995630502700806,
+      "target_bce": 0.22844776511192322,
+      "outside_roi_l1": 0.04524336755275726,
+      "inside_roi_l1": 0.1051437109708786,
+      "within_preservation_budget": false
+    },
+    {
+      "step": 70,
+      "loss": 0.9899766445159912,
+      "target_probability": 0.8150837421417236,
+      "target_bce": 0.20842525362968445,
+      "outside_roi_l1": 0.04261280223727226,
+      "inside_roi_l1": 0.10021931678056717,
+      "within_preservation_budget": false
+    },
+    {
+      "step": 75,
+      "loss": 0.9320838451385498,
+      "target_probability": 0.82918381690979,
+      "target_bce": 0.18967226147651672,
+      "outside_roi_l1": 0.04055190086364746,
+      "inside_roi_l1": 0.09574767202138901,
+      "within_preservation_budget": false
+    },
+    {
+      "step": 80,
+      "loss": 0.8899672031402588,
+      "target_probability": 0.8380231857299805,
+      "target_bce": 0.17881613969802856,
+      "outside_roi_l1": 0.03889421373605728,
+      "inside_roi_l1": 0.09257477521896362,
+      "within_preservation_budget": false
+    },
+    {
+      "step": 85,
+      "loss": 0.8555413484573364,
+      "target_probability": 0.8479933738708496,
+      "target_bce": 0.16745620965957642,
+      "outside_roi_l1": 0.03774292394518852,
+      "inside_roi_l1": 0.0899650901556015,
+      "within_preservation_budget": false
+    },
+    {
+      "step": 90,
+      "loss": 0.827245831489563,
+      "target_probability": 0.8594009280204773,
+      "target_bce": 0.1540938913822174,
+      "outside_roi_l1": 0.036976076662540436,
+      "inside_roi_l1": 0.08813778311014175,
+      "within_preservation_budget": false
+    },
+    {
+      "step": 95,
+      "loss": 0.8030226230621338,
+      "target_probability": 0.869631826877594,
+      "target_bce": 0.14178001880645752,
+      "outside_roi_l1": 0.036330465227365494,
+      "inside_roi_l1": 0.08735159784555435,
+      "within_preservation_budget": false
+    },
+    {
+      "step": 100,
+      "loss": 0.7818747758865356,
+      "target_probability": 0.8795475959777832,
+      "target_bce": 0.13087031245231628,
+      "outside_roi_l1": 0.03577340021729469,
+      "inside_roi_l1": 0.08714762330055237,
+      "within_preservation_budget": false
+    }
+  ],
+  "elapsed_seconds": 471.8
+}

@@ -1,0 +1,105 @@
+{
+  "method": "constrained classifier-guided W+ latent search",
+  "generator_checkpoint": "frozen StyleGAN2-ADA FFHQ",
+  "classifier_checkpoint": "D:\\Major Project\\V2\\Data\\CelebA\\models\\all40_classifier\\celeba_all40_best.pt",
+  "attribute": "Mustache",
+  "target": "present",
+  "seed": 12345,
+  "device": "cuda",
+  "steps_requested": 25,
+  "steps_executed": 25,
+  "optimized_wplus_layers": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "weights_updated": {
+    "generator": false,
+    "classifier": false,
+    "wplus_latent_only": true
+  },
+  "classifier_probability_before": 6.578705506399274e-05,
+  "classifier_probability_after": 0.04500367492437363,
+  "target_score_before": 6.578705506399274e-05,
+  "target_score_after": 0.04500367492437363,
+  "image_preservation_metrics": {
+    "l1_mean_0_2": 0.20611676573753357,
+    "l1_mean_0_1": 0.10305838286876678,
+    "changed_pixel_fraction_gt_0_05": 0.9489116668701172,
+    "psnr_db": 18.123516082763672
+  },
+  "settings": {
+    "lr": 0.008,
+    "latent_reg": 0.25,
+    "pixel_reg": 2.0,
+    "roi_reg": 0.0,
+    "truncation_psi": 0.7
+  },
+  "files": {
+    "before": "D:\\Major Project\\FinalV\\outputs\\guide_demo\\constrained_latent_search\\seed12345_Mustache_present_before.png",
+    "after": "D:\\Major Project\\FinalV\\outputs\\guide_demo\\constrained_latent_search\\seed12345_Mustache_present_after.png",
+    "comparison": "D:\\Major Project\\FinalV\\outputs\\guide_demo\\constrained_latent_search\\seed12345_Mustache_present_comparison.png",
+    "wplus": "D:\\Major Project\\FinalV\\outputs\\guide_demo\\constrained_latent_search\\seed12345_Mustache_present_wplus.pt"
+  },
+  "history": [
+    {
+      "step": 1,
+      "total_loss": 9.629087448120117,
+      "target_bce": 9.629087448120117,
+      "target_probability": 9.084188786800951e-05,
+      "latent_penalty": 0.0,
+      "pixel_l1": 0.0,
+      "outside_roi_l1": 0.0
+    },
+    {
+      "step": 5,
+      "total_loss": 8.378129959106445,
+      "target_bce": 8.293427467346191,
+      "target_probability": 0.0003325050347484648,
+      "latent_penalty": 0.00029136647935956717,
+      "pixel_l1": 0.04231498762965202,
+      "outside_roi_l1": 0.0
+    },
+    {
+      "step": 10,
+      "total_loss": 7.158167362213135,
+      "target_bce": 6.991957664489746,
+      "target_probability": 0.001186779118143022,
+      "latent_penalty": 0.0013282463187351823,
+      "pixel_l1": 0.08293889462947845,
+      "outside_roi_l1": 0.0
+    },
+    {
+      "step": 15,
+      "total_loss": 5.980234146118164,
+      "target_bce": 5.7409515380859375,
+      "target_probability": 0.003952802158892155,
+      "latent_penalty": 0.0028301498387008905,
+      "pixel_l1": 0.11928757280111313,
+      "outside_roi_l1": 0.0
+    },
+    {
+      "step": 20,
+      "total_loss": 4.967400074005127,
+      "target_bce": 4.6595587730407715,
+      "target_probability": 0.012094498611986637,
+      "latent_penalty": 0.004486991558223963,
+      "pixel_l1": 0.15335987508296967,
+      "outside_roi_l1": 0.0
+    },
+    {
+      "step": 25,
+      "total_loss": 3.7442331314086914,
+      "target_bce": 3.3490958213806152,
+      "target_probability": 0.04500367492437363,
+      "latent_penalty": 0.006295769475400448,
+      "pixel_l1": 0.19678163528442383,
+      "outside_roi_l1": 0.0
+    }
+  ],
+  "elapsed_seconds": 160.92,
+  "limitations": "Constrained latent search reduces allowed degrees of freedom but cannot guarantee a localized semantic edit. It starts from a random generated face, not a supplied photo. Classifier probability is not a perceptual quality metric. Validate output visually."
+}

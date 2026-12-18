@@ -1,0 +1,136 @@
+{
+  "presentation": "feminine",
+  "strength": 0.65,
+  "base_male_probability": 0.7882667183876038,
+  "target_male_probability": 0.3408933514356613,
+  "final_male_probability": 0.32778677344322205,
+  "probability_change": -0.4604799449443817,
+  "steps": 24,
+  "layers": [
+    3,
+    13
+  ],
+  "history": [
+    {
+      "step": 1,
+      "loss": 1.4738245010375977,
+      "male_probability": 0.7882667183876038
+    },
+    {
+      "step": 2,
+      "loss": 0.9020771980285645,
+      "male_probability": 0.1129065603017807
+    },
+    {
+      "step": 3,
+      "loss": 0.44971320033073425,
+      "male_probability": 0.16690953075885773
+    },
+    {
+      "step": 4,
+      "loss": 1.4374540114658885e-05,
+      "male_probability": 0.3401378095149994
+    },
+    {
+      "step": 5,
+      "loss": 0.11706867814064026,
+      "male_probability": 0.4562463164329529
+    },
+    {
+      "step": 6,
+      "loss": 0.09035351872444153,
+      "male_probability": 0.441702276468277
+    },
+    {
+      "step": 7,
+      "loss": 0.06517213582992554,
+      "male_probability": 0.42596399784088135
+    },
+    {
+      "step": 8,
+      "loss": 0.011210743337869644,
+      "male_probability": 0.37525665760040283
+    },
+    {
+      "step": 9,
+      "loss": 0.012531432323157787,
+      "male_probability": 0.3063027858734131
+    },
+    {
+      "step": 10,
+      "loss": 0.046337008476257324,
+      "male_probability": 0.27614957094192505
+    },
+    {
+      "step": 11,
+      "loss": 0.03061176836490631,
+      "male_probability": 0.2876926064491272
+    },
+    {
+      "step": 12,
+      "loss": 0.0019022783963009715,
+      "male_probability": 0.3273012042045593
+    },
+    {
+      "step": 13,
+      "loss": 0.010794070549309254,
+      "male_probability": 0.37457311153411865
+    },
+    {
+      "step": 14,
+      "loss": 0.015232582576572895,
+      "male_probability": 0.38107040524482727
+    },
+    {
+      "step": 15,
+      "loss": 0.0013683016877621412,
+      "male_probability": 0.35255223512649536
+    },
+    {
+      "step": 16,
+      "loss": 0.000943826453294605,
+      "male_probability": 0.3314363956451416
+    },
+    {
+      "step": 17,
+      "loss": 0.0018341585528105497,
+      "male_probability": 0.3275948166847229
+    },
+    {
+      "step": 18,
+      "loss": 7.05694401403889e-05,
+      "male_probability": 0.33945992588996887
+    },
+    {
+      "step": 19,
+      "loss": 0.00249659176915884,
+      "male_probability": 0.35677361488342285
+    },
+    {
+      "step": 20,
+      "loss": 0.0026622232981026173,
+      "male_probability": 0.35730260610580444
+    },
+    {
+      "step": 21,
+      "loss": 0.000729899387806654,
+      "male_probability": 0.3491913378238678
+    },
+    {
+      "step": 22,
+      "loss": 0.0003515878925099969,
+      "male_probability": 0.3354637026786804
+    },
+    {
+      "step": 23,
+      "loss": 0.0023069523740559816,
+      "male_probability": 0.32599174976348877
+    },
+    {
+      "step": 24,
+      "loss": 0.0030114082619547844,
+      "male_probability": 0.3238479793071747
+    }
+  ],
+  "warning": "Classifier scores are proxy signals. Visually inspect the side-by-side output."
+}

@@ -1,0 +1,69 @@
+{
+  "pipeline": "FinalV",
+  "mode": "text_with_attribute_evaluation",
+  "prompt": "A person with a round face, narrow eyes, a broad jaw and full lips.",
+  "resolved_attributes": {
+    "jaw_width_ratio": 0.8226062,
+    "cheek_width_ratio": 0.89694,
+    "eye_distance_ratio": 0.441001,
+    "eye_width_ratio": 0.1854688,
+    "mouth_width_ratio": 0.390542,
+    "lip_fullness_ratio": 0.3718558,
+    "nose_width_ratio": 0.293199,
+    "nose_height_ratio": 0.292915,
+    "chin_width_ratio": 0.576694,
+    "face_shape": "round",
+    "eye_shape": "narrow",
+    "eyebrow_geometry": "arched_medium",
+    "mouth_state": "closed",
+    "age": "20_29",
+    "expression": "happy"
+  },
+  "recognized": {
+    "face_shape": "round -> round",
+    "eye_shape": "narrow -> narrow",
+    "jaw_width_ratio": "broad jaw -> 0.822606",
+    "eye_width_ratio": "narrow eyes -> 0.185469",
+    "lip_fullness_ratio": "full lips -> 0.371856"
+  },
+  "defaults_used": [
+    "cheek_width_ratio",
+    "eye_distance_ratio",
+    "mouth_width_ratio",
+    "nose_width_ratio",
+    "nose_height_ratio",
+    "chin_width_ratio",
+    "eyebrow_geometry",
+    "mouth_state",
+    "age",
+    "expression"
+  ],
+  "refinement_steps": 20,
+  "output_image": "D:\\Major Project\\FinalV\\outputs\\generated\\quality_face.png",
+  "evaluation": {
+    "available": true,
+    "method": "frozen FinalV 15-attribute encoder",
+    "warning": "These are encoder predictions on the generated image. They are useful for automated feedback but are not independent proof of visual correctness.",
+    "predicted_attributes": {
+      "continuous": {
+        "jaw_width_ratio": 0.7852069735527039,
+        "cheek_width_ratio": 0.8732041120529175,
+        "eye_distance_ratio": 0.4343426823616028,
+        "eye_width_ratio": 0.1917637586593628,
+        "mouth_width_ratio": 0.37961143255233765,
+        "lip_fullness_ratio": 0.2948307394981384,
+        "nose_width_ratio": 0.2795950174331665,
+        "nose_height_ratio": 0.29503750801086426,
+        "chin_width_ratio": 0.5607314705848694
+      },
+      "categorical": {
+        "face_shape": "square",
+        "eye_shape": "narrow",
+        "eyebrow_geometry": "arched_medium",
+        "mouth_state": "closed",
+        "age": "under_20",
+        "expression": "happy"
+      }
+    }
+  }
+}

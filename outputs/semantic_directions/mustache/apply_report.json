@@ -1,0 +1,18 @@
+{
+  "seed": 12345,
+  "input_wplus": null,
+  "layers": [
+    4,
+    10
+  ],
+  "strength": 2.0,
+  "baseline_mustache_probability": 6.578705506399274e-05,
+  "edited_mustache_probability": 0.0001697425323072821,
+  "probability_change": 0.00010395547724328935,
+  "outputs": [
+    "D:\\Major Project\\FinalV\\outputs\\semantic_directions\\mustache\\before.png",
+    "D:\\Major Project\\FinalV\\outputs\\semantic_directions\\mustache\\after_mustache.png",
+    "D:\\Major Project\\FinalV\\outputs\\semantic_directions\\mustache\\mustache_strength_contact_sheet.jpg"
+  ],
+  "warning": "Classifier probability is not proof of a visible moustache. Inspect the contact sheet; do not infer success from score alone."
+}

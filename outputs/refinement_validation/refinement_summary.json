@@ -1,0 +1,29 @@
+{
+  "n_samples": 285,
+  "before_target_continuous_attribute_mae": 0.03466705859920181,
+  "before_target_categorical_accuracy": 0.6719298245614035,
+  "before_target_categorical_balanced_accuracy_macro": 0.4312136159220864,
+  "after_target_continuous_attribute_mae": 0.00787317624380595,
+  "after_target_categorical_accuracy": 1.0,
+  "after_target_categorical_balanced_accuracy_macro": 1.0,
+  "before_mean_target_attribute_error": 0.39725667252992775,
+  "after_mean_target_attribute_error": 0.08794656226263887,
+  "mean_non_target_attribute_change": 0.35175438596491226,
+  "experiment": "paired_random_wplus_vs_random_wplus_refined",
+  "csv": "D:\\Major Project\\FinalV\\data\\refinement_eval.csv",
+  "project_root": "D:\\Major Project\\FinalV",
+  "steps": 30,
+  "learning_rate_override": null,
+  "device": "cuda",
+  "base_seed": 20261030,
+  "evaluation_encoder": "same frozen unified 15-attribute encoder used by the refiner; proxy evaluation, not independent",
+  "target_error_definition": "macro mean across selected attributes: continuous absolute error divided by TARGET_RANGES span; categorical error is 0/1",
+  "non_target_change_definition": "macro mean across unselected attributes: continuous absolute prediction change divided by TARGET_RANGES span; categorical change is 0/1 argmax-label change",
+  "categorical_balanced_accuracy_definition": "mean of per-categorical-attribute balanced accuracies, each averaged over classes present in the evaluation targets",
+  "notes": [
+    "Before and after use identical random W+ initialization for each sample.",
+    "No gender, hair, facial-hair, or other post-refinement editor is applied.",
+    "The same encoder that drives refinement also evaluates outputs; independent human or external-model validation is still needed.",
+    "Continuous MAE is reported in the original attribute-ratio units, macro-averaged over the nine continuous attributes."
+  ]
+}

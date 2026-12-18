@@ -1,0 +1,14 @@
+{
+  "samples_generated": 2000,
+  "samples_used_for_fit": 1400,
+  "pseudo_mustache_positive": 400,
+  "pseudo_mustache_negative": 1000,
+  "pseudo_label_rule": "top 20% Mustache logits = provisional positives; bottom 50% = provisional negatives; middle 30% ignored",
+  "train_accuracy": 1.0,
+  "direction_norm": 1.0,
+  "orthogonalized_against": [
+    "Male",
+    "Young"
+  ],
+  "warning": "Rank-based labels are still noisy pseudo-labels. Evaluate visible moustache and preservation on the contact sheet."
+}

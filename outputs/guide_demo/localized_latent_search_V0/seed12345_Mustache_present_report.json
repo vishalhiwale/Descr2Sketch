@@ -1,0 +1,101 @@
+{
+  "method": "ROI-constrained classifier-guided W+ latent search",
+  "status": "FAILED_ACCEPTANCE_GATES",
+  "note": "Numeric gates do not replace visual inspection. This script cannot guarantee a convincing moustache on every seed.",
+  "generator": "frozen StyleGAN2-ADA FFHQ",
+  "classifier": "frozen CelebA all-40 ResNet-18",
+  "weights_updated": {
+    "generator": false,
+    "classifier": false,
+    "wplus_latent_only": true
+  },
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "attribute": "Mustache",
+  "target": "present",
+  "roi": "mustache",
+  "seed": 12345,
+  "probability_before": 6.578705506399274e-05,
+  "probability_after": 0.0021270248107612133,
+  "target_probability_gain": 0.0020612377556972206,
+  "selected_candidate_step": 20,
+  "preservation_budget_passed": true,
+  "minimum_probability_gain_passed": false,
+  "metrics": {
+    "global_l1_mean_0_2": 0.02057969942688942,
+    "global_l1_mean_0_1": 0.01028984971344471,
+    "inside_roi_l1_mean_0_2": 0.049334000796079636,
+    "outside_roi_l1_mean_0_2": 0.019730359315872192,
+    "outside_roi_changed_fraction_gt_0_05": 0.09163566678762436,
+    "global_psnr_db": 35.267112731933594
+  },
+  "settings": {
+    "steps": 20,
+    "lr": 0.003,
+    "layers": [
+      8,
+      17
+    ],
+    "latent_reg": 0.08,
+    "outside_reg": 18.0,
+    "inside_reg": 0.05,
+    "max_outside_l1": 0.025,
+    "min_prob_gain": 0.03,
+    "truncation_psi": 0.7
+  },
+  "files": {
+    "before": "D:\\Major Project\\FinalV\\outputs\\guide_demo\\localized_latent_search\\seed12345_Mustache_present_before.png",
+    "after": "D:\\Major Project\\FinalV\\outputs\\guide_demo\\localized_latent_search\\seed12345_Mustache_present_after.png",
+    "comparison": "D:\\Major Project\\FinalV\\outputs\\guide_demo\\localized_latent_search\\seed12345_Mustache_present_comparison.png",
+    "roi_mask": "D:\\Major Project\\FinalV\\outputs\\guide_demo\\localized_latent_search\\seed12345_Mustache_present_roi.png",
+    "wplus": "D:\\Major Project\\FinalV\\outputs\\guide_demo\\localized_latent_search\\seed12345_Mustache_present_wplus.pt"
+  },
+  "history": [
+    {
+      "step": 1,
+      "loss": 9.629087448120117,
+      "target_probability": 8.521565177943558e-05,
+      "target_bce": 9.629087448120117,
+      "outside_roi_l1": 0.006016307510435581,
+      "inside_roi_l1": 0.011417378671467304,
+      "within_preservation_budget": true
+    },
+    {
+      "step": 5,
+      "loss": 8.942585945129395,
+      "target_probability": 0.0001752963726175949,
+      "target_bce": 8.823648452758789,
+      "outside_roi_l1": 0.00984298624098301,
+      "inside_roi_l1": 0.016709966585040092,
+      "within_preservation_budget": true
+    },
+    {
+      "step": 10,
+      "loss": 8.156609535217285,
+      "target_probability": 0.00042735596070997417,
+      "target_bce": 7.93619966506958,
+      "outside_roi_l1": 0.012268544174730778,
+      "inside_roi_l1": 0.030873920768499374,
+      "within_preservation_budget": true
+    },
+    {
+      "step": 15,
+      "loss": 7.377785682678223,
+      "target_probability": 0.0009630214772187173,
+      "target_bce": 7.108565330505371,
+      "outside_roi_l1": 0.01555514708161354,
+      "inside_roi_l1": 0.03694669157266617,
+      "within_preservation_budget": true
+    },
+    {
+      "step": 20,
+      "loss": 6.652990818023682,
+      "target_probability": 0.0021270248107612133,
+      "target_bce": 6.308081150054932,
+      "outside_roi_l1": 0.019730359315872192,
+      "inside_roi_l1": 0.049334000796079636,
+      "within_preservation_budget": true
+    }
+  ],
+  "elapsed_seconds": 138.58
+}

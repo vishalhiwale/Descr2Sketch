@@ -1,0 +1,32 @@
+{
+  "test": "jaw_only_refinement_from_shared_initial_wplus",
+  "device": "cuda",
+  "steps": 30,
+  "optimized_attributes": [
+    "jaw_width_ratio"
+  ],
+  "baseline_jaw": 0.799261,
+  "target_jaw": {
+    "narrow": 0.760531,
+    "wide": 0.838125
+  },
+  "results": {
+    "jaw_narrow": {
+      "target_jaw_width_ratio": 0.760531,
+      "refinement_steps": 30,
+      "initial_loss": 0.18172238767147064,
+      "final_loss": 0.03723553195595741,
+      "mean_abs_pixel_difference_from_baseline": 26.2067,
+      "fraction_of_pixels_changed": 0.99942
+    },
+    "jaw_wide": {
+      "target_jaw_width_ratio": 0.838125,
+      "refinement_steps": 30,
+      "initial_loss": 1.1817224025726318,
+      "final_loss": 0.04257576912641525,
+      "mean_abs_pixel_difference_from_baseline": 42.44,
+      "fraction_of_pixels_changed": 0.999498
+    }
+  },
+  "caveat": "Pixel differences and loss values do not prove semantic jaw control. Inspect the images side-by-side; if the jaw does not visibly change, the existing encoder/refiner is not sufficient for this control."
+}
