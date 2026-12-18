@@ -4,7 +4,7 @@ import copy, json, re, secrets, sys, threading, uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-
+import traceback
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
@@ -151,7 +151,11 @@ def generate(req: GenerateRequest):
             sessions[sid] = s
             return serialize_session(s)
         except Exception as e:
-            raise HTTPException(status_code=500, detail=f"Generation failed: {type(e).__name__}: {e}")
+            traceback.print_exc()
+            raise HTTPException(
+                status_code=500,
+                detail=f"Generation failed: {type(e).__name__}: {e}"
+            )
 
 @app.post("/api/sessions/{sid}/edit")
 def edit(sid: str, req: EditRequest):

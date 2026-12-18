@@ -1,23 +1,18 @@
 from pathlib import Path
-
+import os
+from huggingface_hub import hf_hub_download
 import torch
 import torch.nn as nn
 from torchvision import models
-
 from src.core.device import (
     describe_device,
     get_device,
 )
+from src.latent.attribute_to_wplus import ( load_attribute_to_wplus, )
+from src.stylegan.loader import ( load_stylegan, )
+from dotenv import load_dotenv
 
-from src.latent.attribute_to_wplus import (
-    load_attribute_to_wplus,
-)
-
-from src.stylegan.loader import (
-    load_stylegan,
-)
-
-
+load_dotenv()
 class Unified15AttributeEncoder(nn.Module):
     """
     Exact architecture used by the trained FinalV
@@ -177,6 +172,13 @@ class FinalVPaths:
             / "best_attribute_to_wplus.pt"
         )
 
+        self.all40_classifier_checkpoint = (
+            self.root
+            / "models"
+            / "all40_classifier"
+            / "celeba_all40_best.pt"
+        )
+
 
 class ModelManager:
     """
@@ -202,6 +204,7 @@ class ModelManager:
         self.stylegan = None
         self.attribute_encoder = None
         self.attribute_to_wplus = None
+        self.all40_classifier = None
 
         self.attribute_metadata = None
 
@@ -242,6 +245,64 @@ class ModelManager:
                 + "\n".join(missing)
             )
 
+
+    # =====================================================
+    # DOWNLOAD MODELS
+    # =====================================================
+    def download_model_checkpoints(self) -> None:
+            """Download missing model checkpoints from private Hugging Face repo."""
+    
+            repo_id = os.getenv(
+                "HF_MODEL_REPO",
+                "Vishal081/Sketch-Generation"
+            )
+    
+            token = os.getenv("HF_TOKEN")
+    
+            if not token:
+                raise RuntimeError(
+                    "HF_TOKEN environment variable is missing."
+                )
+    
+            checkpoints = {
+                self.paths.stylegan_checkpoint:
+                    "stylegan/ffhq.pkl",
+    
+                self.paths.attribute_encoder_checkpoint:
+                    "attribute_encoder/best_unified_15_attribute_encoder.pt",
+    
+                self.paths.attribute_to_wplus_checkpoint:
+                    "attribute_to_wplus/best_attribute_to_wplus.pt",
+
+                self.paths.all40_classifier_checkpoint:
+                    "all40_classifier/celeba_all40_best.pt"
+            }
+    
+            print("\nChecking Hugging Face model checkpoints...")
+    
+            for local_path, filename in checkpoints.items():
+    
+                if local_path.exists():
+                    print(f"Already available: {filename}")
+                    continue
+    
+                print(f"Downloading: {filename}")
+    
+                local_path.parent.mkdir(
+                    parents=True,
+                    exist_ok=True
+                )
+    
+                hf_hub_download(
+                    repo_id=repo_id,
+                    filename=filename,
+                    token=token,
+                    local_dir=str(self.paths.root / "models")
+                )
+    
+                print(f"Downloaded: {filename}")
+    
+            print("All model checkpoints are available.")
     # =====================================================
     # ATTRIBUTE ENCODER
     # =====================================================
@@ -446,6 +507,7 @@ class ModelManager:
 
     def load(self):
 
+        self.download_model_checkpoints()
         self.validate_paths()
 
         print()

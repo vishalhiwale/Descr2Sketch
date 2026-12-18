@@ -1,0 +1,588 @@
+{
+  "pipeline": "FinalV Web UI",
+  "session_id": "6cd9a1672fb7",
+  "initial_prompt": "A masculine-looking adult with an oval face, short side-parted wavy hair, and neutral expression",
+  "seed": 1515664657,
+  "latest_revision": 1,
+  "revisions": [
+    {
+      "revision": 1,
+      "instruction": "A masculine-looking adult with an oval face, short side-parted wavy hair, and neutral expression",
+      "changed": [
+        "face_shape",
+        "age",
+        "expression"
+      ],
+      "metrics": {
+        "generation_seed": 1515664657,
+        "presentation_requested": "masculine",
+        "gender_edit": {
+          "presentation": "masculine",
+          "strength": 0.75,
+          "target_male_probability": 0.7577556133270265,
+          "base_male_probability": 0.6310224533081055,
+          "proposed_male_probability": 0.7483835220336914,
+          "final_male_probability": 0.8602301478385925,
+          "probability_change": 0.22920769453048706,
+          "accepted": true,
+          "rejection_reason": null,
+          "non_target_mean_abs_probability_drift": 0.011163673363626003,
+          "non_target_max_abs_probability_drift": 0.08030980825424194,
+          "proposed_non_target_mean_abs_probability_drift": 0.009809128940105438,
+          "proposed_non_target_max_abs_probability_drift": 0.07296890020370483,
+          "selected_safe_step": 1,
+          "non_target_probability_drift_by_celeba_index": {
+            "5_o_Clock_Shadow": 0.0052132923156023026,
+            "Arched_Eyebrows": -0.04115515947341919,
+            "Attractive": -0.007082406431436539,
+            "Bags_Under_Eyes": -0.000460243783891201,
+            "Bald": 0.00013907230459153652,
+            "Bangs": -0.00089977215975523,
+            "Big_Lips": 0.030519425868988037,
+            "Big_Nose": 0.038896337151527405,
+            "Black_Hair": -0.009333372116088867,
+            "Blond_Hair": -8.716556476429105e-05,
+            "Blurry": 1.120544402510859e-05,
+            "Brown_Hair": -0.0010170591995120049,
+            "Bushy_Eyebrows": 0.03621821850538254,
+            "Chubby": 0.001467965543270111,
+            "Double_Chin": 0.00015852658543735743,
+            "Eyeglasses": -3.4775948734022677e-06,
+            "Goatee": 0.0005858334479853511,
+            "Gray_Hair": -9.577815944794565e-07,
+            "Heavy_Makeup": -0.0130403321236372,
+            "High_Cheekbones": 0.0042193010449409485,
+            "Mouth_Slightly_Open": 0.08030980825424194,
+            "Mustache": 0.0008926369482651353,
+            "Narrow_Eyes": -0.002681262791156769,
+            "No_Beard": -0.00993436574935913,
+            "Oval_Face": -0.0007844008505344391,
+            "Pale_Skin": -6.179320916999131e-05,
+            "Pointy_Nose": -0.0033165141940116882,
+            "Receding_Hairline": -0.027618706226348877,
+            "Rosy_Cheeks": -0.00012289400910958648,
+            "Sideburns": 6.875328108435497e-05,
+            "Smiling": -9.766686707735062e-05,
+            "Straight_Hair": -0.029673948884010315,
+            "Wavy_Hair": -0.0013302713632583618,
+            "Wearing_Earrings": -0.041463762521743774,
+            "Wearing_Hat": 0.00012036459520459175,
+            "Wearing_Lipstick": -0.04360790178179741,
+            "Wearing_Necklace": -0.0019241534173488617,
+            "Wearing_Necktie": 0.00043643289245665073,
+            "Young": -0.0004284977912902832
+          },
+          "image_mean_abs_drift_0_1": 0.013731427490711212,
+          "proposed_image_mean_abs_drift_0_1": 0.03141408786177635,
+          "max_abs_latent_delta": 0.006000041961669922,
+          "mean_abs_latent_delta": 0.003666639793664217,
+          "proposed_max_abs_latent_delta": 0.09109339118003845,
+          "proposed_mean_abs_latent_delta": 0.010454248636960983,
+          "thresholds": {
+            "max_non_target_mean_drift": 0.04,
+            "max_non_target_single_drift": 0.16,
+            "max_abs_latent_delta": 0.12
+          },
+          "loss_weights": {
+            "latent": 0.2,
+            "non_target_attributes": 8.0,
+            "image_similarity": 0.35
+          },
+          "steps": 24,
+          "layers": [
+            3,
+            13
+          ],
+          "history": [
+            {
+              "step": 1,
+              "loss": 0.18229225277900696,
+              "male_probability": 0.8602301478385925,
+              "non_target_mean_abs_drift": 0.011163673363626003,
+              "non_target_max_abs_drift": 0.08030980825424194,
+              "max_abs_latent_delta": 0.006000041961669922,
+              "safe_candidate": true,
+              "image_l1_drift": 0.013731427490711212
+            },
+            {
+              "step": 2,
+              "loss": 0.23745107650756836,
+              "male_probability": 0.8092353343963623,
+              "non_target_mean_abs_drift": 0.010450591333210468,
+              "non_target_max_abs_drift": 0.083831787109375,
+              "max_abs_latent_delta": 0.012008130550384521,
+              "safe_candidate": true,
+              "image_l1_drift": 0.01937202922999859
+            },
+            {
+              "step": 3,
+              "loss": 0.056566622108221054,
+              "male_probability": 0.7591841816902161,
+              "non_target_mean_abs_drift": 0.01099694985896349,
+              "non_target_max_abs_drift": 0.07564634084701538,
+              "max_abs_latent_delta": 0.018020078539848328,
+              "safe_candidate": true,
+              "image_l1_drift": 0.02194095030426979
+            },
+            {
+              "step": 4,
+              "loss": 0.011368810199201107,
+              "male_probability": 0.6980797648429871,
+              "non_target_mean_abs_drift": 0.01394579652696848,
+              "non_target_max_abs_drift": 0.0770997628569603,
+              "max_abs_latent_delta": 0.023441940546035767,
+              "safe_candidate": true,
+              "image_l1_drift": 0.024199306964874268
+            },
+            {
+              "step": 5,
+              "loss": 0.059887684881687164,
+              "male_probability": 0.7138775587081909,
+              "non_target_mean_abs_drift": 0.016912737861275673,
+              "non_target_max_abs_drift": 0.09583213180303574,
+              "max_abs_latent_delta": 0.028353208675980568,
+              "safe_candidate": true,
+              "image_l1_drift": 0.027697298675775528
+            },
+            {
+              "step": 6,
+              "loss": 0.044008418917655945,
+              "male_probability": 0.7598249316215515,
+              "non_target_mean_abs_drift": 0.01976780779659748,
+              "non_target_max_abs_drift": 0.11569429188966751,
+              "max_abs_latent_delta": 0.03367506340146065,
+              "safe_candidate": true,
+              "image_l1_drift": 0.031853027641773224
+            },
+            {
+              "step": 7,
+              "loss": 0.023139704018831253,
+              "male_probability": 0.7892890572547913,
+              "non_target_mean_abs_drift": 0.021826962009072304,
+              "non_target_max_abs_drift": 0.13260485231876373,
+              "max_abs_latent_delta": 0.038795650005340576,
+              "safe_candidate": true,
+              "image_l1_drift": 0.03504202514886856
+            },
+            {
+              "step": 8,
+              "loss": 0.04301086813211441,
+              "male_probability": 0.7922759056091309,
+              "non_target_mean_abs_drift": 0.02272622473537922,
+              "non_target_max_abs_drift": 0.13741475343704224,
+              "max_abs_latent_delta": 0.042450666427612305,
+              "safe_candidate": true,
+              "image_l1_drift": 0.037058886140584946
+            },
+            {
+              "step": 9,
+              "loss": 0.04843124374747276,
+              "male_probability": 0.771369457244873,
+              "non_target_mean_abs_drift": 0.022277403622865677,
+              "non_target_max_abs_drift": 0.12935063242912292,
+              "max_abs_latent_delta": 0.045974135398864746,
+              "safe_candidate": true,
+              "image_l1_drift": 0.03828541189432144
+            },
+            {
+              "step": 10,
+              "loss": 0.03118656575679779,
+              "male_probability": 0.743768036365509,
+              "non_target_mean_abs_drift": 0.021219054237008095,
+              "non_target_max_abs_drift": 0.11594630777835846,
+              "max_abs_latent_delta": 0.05024445056915283,
+              "safe_candidate": true,
+              "image_l1_drift": 0.03915249928832054
+            },
+            {
+              "step": 11,
+              "loss": 0.029672745615243912,
+              "male_probability": 0.7331036925315857,
+              "non_target_mean_abs_drift": 0.019918756559491158,
+              "non_target_max_abs_drift": 0.10737238824367523,
+              "max_abs_latent_delta": 0.05455970764160156,
+              "safe_candidate": true,
+              "image_l1_drift": 0.039619967341423035
+            },
+            {
+              "step": 12,
+              "loss": 0.03387153148651123,
+              "male_probability": 0.7407252788543701,
+              "non_target_mean_abs_drift": 0.01846923679113388,
+              "non_target_max_abs_drift": 0.10199670493602753,
+              "max_abs_latent_delta": 0.058890461921691895,
+              "safe_candidate": true,
+              "image_l1_drift": 0.039856236428022385
+            },
+            {
+              "step": 13,
+              "loss": 0.028199700638651848,
+              "male_probability": 0.7568454146385193,
+              "non_target_mean_abs_drift": 0.01696508750319481,
+              "non_target_max_abs_drift": 0.09498713910579681,
+              "max_abs_latent_delta": 0.06333005428314209,
+              "safe_candidate": true,
+              "image_l1_drift": 0.04011380299925804
+            },
+            {
+              "step": 14,
+              "loss": 0.02265598624944687,
+              "male_probability": 0.7712625861167908,
+              "non_target_mean_abs_drift": 0.015869487076997757,
+              "non_target_max_abs_drift": 0.09098555147647858,
+              "max_abs_latent_delta": 0.06749939918518066,
+              "safe_candidate": true,
+              "image_l1_drift": 0.04027947038412094
+            },
+            {
+              "step": 15,
+              "loss": 0.024408431723713875,
+              "male_probability": 0.7706753015518188,
+              "non_target_mean_abs_drift": 0.014522959478199482,
+              "non_target_max_abs_drift": 0.08898299932479858,
+              "max_abs_latent_delta": 0.07098186016082764,
+              "safe_candidate": true,
+              "image_l1_drift": 0.039873555302619934
+            },
+            {
+              "step": 16,
+              "loss": 0.022890036925673485,
+              "male_probability": 0.7576844692230225,
+              "non_target_mean_abs_drift": 0.0132101746276021,
+              "non_target_max_abs_drift": 0.09249740839004517,
+              "max_abs_latent_delta": 0.07377028465270996,
+              "safe_candidate": true,
+              "image_l1_drift": 0.03878122568130493
+            },
+            {
+              "step": 17,
+              "loss": 0.019071416929364204,
+              "male_probability": 0.7472718954086304,
+              "non_target_mean_abs_drift": 0.012366249226033688,
+              "non_target_max_abs_drift": 0.09591639041900635,
+              "max_abs_latent_delta": 0.07629263401031494,
+              "safe_candidate": true,
+              "image_l1_drift": 0.03758733719587326
+            },
+            {
+              "step": 18,
+              "loss": 0.019577711820602417,
+              "male_probability": 0.7440617084503174,
+              "non_target_mean_abs_drift": 0.011755013838410378,
+              "non_target_max_abs_drift": 0.09565907716751099,
+              "max_abs_latent_delta": 0.07820630073547363,
+              "safe_candidate": true,
+              "image_l1_drift": 0.03677084669470787
+            },
+            {
+              "step": 19,
+              "loss": 0.02004440687596798,
+              "male_probability": 0.7506885528564453,
+              "non_target_mean_abs_drift": 0.01148169208317995,
+              "non_target_max_abs_drift": 0.0947842001914978,
+              "max_abs_latent_delta": 0.07908451557159424,
+              "safe_candidate": true,
+              "image_l1_drift": 0.03633573278784752
+            },
+            {
+              "step": 20,
+              "loss": 0.01778317056596279,
+              "male_probability": 0.7629908919334412,
+              "non_target_mean_abs_drift": 0.011548160575330257,
+              "non_target_max_abs_drift": 0.0916028618812561,
+              "max_abs_latent_delta": 0.07952332496643066,
+              "safe_candidate": true,
+              "image_l1_drift": 0.03603976592421532
+            },
+            {
+              "step": 21,
+              "loss": 0.017186429351568222,
+              "male_probability": 0.7693244814872742,
+              "non_target_mean_abs_drift": 0.011443758383393288,
+              "non_target_max_abs_drift": 0.08742809295654297,
+              "max_abs_latent_delta": 0.08051177859306335,
+              "safe_candidate": true,
+              "image_l1_drift": 0.035390302538871765
+            },
+            {
+              "step": 22,
+              "loss": 0.01838444545865059,
+              "male_probability": 0.7641581296920776,
+              "non_target_mean_abs_drift": 0.010943914763629436,
+              "non_target_max_abs_drift": 0.08457553386688232,
+              "max_abs_latent_delta": 0.08426845073699951,
+              "safe_candidate": true,
+              "image_l1_drift": 0.03420766070485115
+            },
+            {
+              "step": 23,
+              "loss": 0.016257723793387413,
+              "male_probability": 0.7528553605079651,
+              "non_target_mean_abs_drift": 0.010200703516602516,
+              "non_target_max_abs_drift": 0.07948684692382812,
+              "max_abs_latent_delta": 0.0879065990447998,
+              "safe_candidate": true,
+              "image_l1_drift": 0.0327126681804657
+            },
+            {
+              "step": 24,
+              "loss": 0.015081347897648811,
+              "male_probability": 0.7483835220336914,
+              "non_target_mean_abs_drift": 0.009809128940105438,
+              "non_target_max_abs_drift": 0.07296890020370483,
+              "max_abs_latent_delta": 0.09109339118003845,
+              "safe_candidate": true,
+              "image_l1_drift": 0.03141408786177635
+            }
+          ],
+          "geometry_preservation_note": "The image-similarity and 39-label losses discourage drift, but no landmark/segmentation model is installed here; exact jaw, eye, nose, mouth, and expression geometry is not directly measured by this editor.",
+          "warning": "Classifier scores are proxies. Facial hair, jaw width, and eyebrow geometry remain independent controls and are not inferred from this score."
+        },
+        "hair_edit": {
+          "applied_targets": {
+            "Wavy_Hair": 1.0,
+            "Straight_Hair": 0.0
+          },
+          "accepted": false,
+          "rejection_reason": "non_target_attribute_drift_exceeded_safety_threshold",
+          "base_probabilities": {
+            "Wavy_Hair": 0.018938694149255753,
+            "Straight_Hair": 0.17681193351745605
+          },
+          "proposed_probabilities": {
+            "Wavy_Hair": 0.17101216316223145,
+            "Straight_Hair": 0.026342524215579033
+          },
+          "final_probabilities": {
+            "Wavy_Hair": 0.018938694149255753,
+            "Straight_Hair": 0.17681193351745605
+          },
+          "non_target_mean_abs_probability_drift": 0.030138859525322914,
+          "non_target_max_abs_probability_drift": 0.2240779995918274,
+          "preservation_weight": 4.0,
+          "max_non_target_mean_drift": 0.035,
+          "max_non_target_single_drift": 0.12,
+          "steps": 18,
+          "optimized_layer_ranges": [
+            [
+              8,
+              17
+            ],
+            [
+              8,
+              17
+            ]
+          ],
+          "latent_weight": 1.0,
+          "max_abs_latent_delta": 0.0,
+          "mean_abs_latent_delta": 0.0,
+          "history": [
+            {
+              "step": 1,
+              "loss": 2.080559253692627,
+              "target_loss": 2.080559253692627,
+              "latent_loss": 0.0,
+              "preservation_loss": 0.0,
+              "probabilities": {
+                "Straight_Hair": 0.1560402661561966,
+                "Wavy_Hair": 0.022875003516674042
+              }
+            },
+            {
+              "step": 2,
+              "loss": 1.9737681150436401,
+              "target_loss": 1.9736804962158203,
+              "latent_loss": 4.99987891089404e-06,
+              "preservation_loss": 2.0657813365687616e-05,
+              "probabilities": {
+                "Straight_Hair": 0.13441893458366394,
+                "Wavy_Hair": 0.027581995353102684
+              }
+            },
+            {
+              "step": 3,
+              "loss": 1.8678096532821655,
+              "target_loss": 1.8674731254577637,
+              "latent_loss": 1.7984379155677743e-05,
+              "preservation_loss": 7.964176620589569e-05,
+              "probabilities": {
+                "Straight_Hair": 0.1157025471329689,
+                "Wavy_Hair": 0.03311938792467117
+              }
+            },
+            {
+              "step": 4,
+              "loss": 1.7660295963287354,
+              "target_loss": 1.7652990818023682,
+              "latent_loss": 3.787045716308057e-05,
+              "preservation_loss": 0.00017316426965408027,
+              "probabilities": {
+                "Straight_Hair": 0.09911380708217621,
+                "Wavy_Hair": 0.03960415720939636
+              }
+            },
+            {
+              "step": 5,
+              "loss": 1.6678223609924316,
+              "target_loss": 1.6665987968444824,
+              "latent_loss": 6.439875869546086e-05,
+              "preservation_loss": 0.0002897837548516691,
+              "probabilities": {
+                "Straight_Hair": 0.08438966423273087,
+                "Wavy_Hair": 0.04700743034482002
+              }
+            },
+            {
+              "step": 6,
+              "loss": 1.5746586322784424,
+              "target_loss": 1.57280695438385,
+              "latent_loss": 9.756452345754951e-05,
+              "preservation_loss": 0.0004385381762403995,
+              "probabilities": {
+                "Straight_Hair": 0.07335216552019119,
+                "Wavy_Hair": 0.054439544677734375
+              }
+            },
+            {
+              "step": 7,
+              "loss": 1.4959943294525146,
+              "target_loss": 1.4934229850769043,
+              "latent_loss": 0.0001368876255583018,
+              "preservation_loss": 0.0006086121429689229,
+              "probabilities": {
+                "Straight_Hair": 0.06486105918884277,
+                "Wavy_Hair": 0.0625189021229744
+              }
+            },
+            {
+              "step": 8,
+              "loss": 1.4231301546096802,
+              "target_loss": 1.4196733236312866,
+              "latent_loss": 0.00018208057736046612,
+              "preservation_loss": 0.0008187131606973708,
+              "probabilities": {
+                "Straight_Hair": 0.058359451591968536,
+                "Wavy_Hair": 0.07024843990802765
+              }
+            },
+            {
+              "step": 9,
+              "loss": 1.3623393774032593,
+              "target_loss": 1.3579243421554565,
+              "latent_loss": 0.00023283956397790462,
+              "preservation_loss": 0.0010455476585775614,
+              "probabilities": {
+                "Straight_Hair": 0.05286603420972824,
+                "Wavy_Hair": 0.07823700457811356
+              }
+            },
+            {
+              "step": 10,
+              "loss": 1.3066141605377197,
+              "target_loss": 1.301163673400879,
+              "latent_loss": 0.0002882383414544165,
+              "preservation_loss": 0.0012905570911243558,
+              "probabilities": {
+                "Straight_Hair": 0.04791093245148659,
+                "Wavy_Hair": 0.08686036616563797
+              }
+            },
+            {
+              "step": 11,
+              "loss": 1.2526911497116089,
+              "target_loss": 1.2462750673294067,
+              "latent_loss": 0.0003476306446827948,
+              "preservation_loss": 0.0015171123668551445,
+              "probabilities": {
+                "Straight_Hair": 0.04378029331564903,
+                "Wavy_Hair": 0.09657660126686096
+              }
+            },
+            {
+              "step": 12,
+              "loss": 1.1985613107681274,
+              "target_loss": 1.1910932064056396,
+              "latent_loss": 0.000410781562095508,
+              "preservation_loss": 0.0017643127357587218,
+              "probabilities": {
+                "Straight_Hair": 0.04022964462637901,
+                "Wavy_Hair": 0.1072792038321495
+              }
+            },
+            {
+              "step": 13,
+              "loss": 1.1452665328979492,
+              "target_loss": 1.1366908550262451,
+              "latent_loss": 0.0004777905123773962,
+              "preservation_loss": 0.002024458022788167,
+              "probabilities": {
+                "Straight_Hair": 0.03681494668126106,
+                "Wavy_Hair": 0.1186194196343422
+              }
+            },
+            {
+              "step": 14,
+              "loss": 1.0943505764007568,
+              "target_loss": 1.0846723318099976,
+              "latent_loss": 0.0005481182015500963,
+              "preservation_loss": 0.0022825205232948065,
+              "probabilities": {
+                "Straight_Hair": 0.03407759964466095,
+                "Wavy_Hair": 0.12838254868984222
+              }
+            },
+            {
+              "step": 15,
+              "loss": 1.0545068979263306,
+              "target_loss": 1.0437062978744507,
+              "latent_loss": 0.0006210457067936659,
+              "preservation_loss": 0.0025448943488299847,
+              "probabilities": {
+                "Straight_Hair": 0.0317353829741478,
+                "Wavy_Hair": 0.13839831948280334
+              }
+            },
+            {
+              "step": 16,
+              "loss": 1.016717553138733,
+              "target_loss": 1.0049346685409546,
+              "latent_loss": 0.0006959189777262509,
+              "preservation_loss": 0.0027717421762645245,
+              "probabilities": {
+                "Straight_Hair": 0.029550883919000626,
+                "Wavy_Hair": 0.1486816555261612
+              }
+            },
+            {
+              "step": 17,
+              "loss": 0.9805811643600464,
+              "target_loss": 0.9679720401763916,
+              "latent_loss": 0.0007718810811638832,
+              "preservation_loss": 0.002959318459033966,
+              "probabilities": {
+                "Straight_Hair": 0.027734899893403053,
+                "Wavy_Hair": 0.1591707319021225
+              }
+            },
+            {
+              "step": 18,
+              "loss": 0.9461020827293396,
+              "target_loss": 0.9329522848129272,
+              "latent_loss": 0.0008486079750582576,
+              "preservation_loss": 0.0030753083992749453,
+              "probabilities": {
+                "Straight_Hair": 0.026342524215579033,
+                "Wavy_Hair": 0.17101216316223145
+              }
+            }
+          ],
+          "warning": "This safety gate preserves non-target CelebA classifier outputs, not exact eye/jaw/nose geometry. W+ layer ranges are not a hair segmentation mask. Inspect the image even when accepted."
+        },
+        "hair_unsupported": [
+          "hair length=short (CelebA has no direct hair-length label)",
+          "hairstyle=side_part (no direct CelebA hairstyle label)"
+        ]
+      }
+    }
+  ]
+}

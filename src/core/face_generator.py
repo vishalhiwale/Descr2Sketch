@@ -59,9 +59,8 @@ class FaceGenerator:
         self._gender_editor = None
         self._hair_editor = None
         self._gender_classifier_checkpoint = (
-            self.root.parent
-            / "V2" / "Data" / "CelebA" / "models"
-            / "all40_classifier" / "celeba_all40_best.pt"
+            self.root
+            / "models" / "all40_classifier" / "celeba_all40_best.pt"
         )
 
     def _get_gender_editor(self, classifier_checkpoint=None):
