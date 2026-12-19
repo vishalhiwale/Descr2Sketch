@@ -1,2 +1,29 @@
-python-dotenv
+# Descr2Sketch - Python 3.12
+# Install PyTorch + Torchvision separately using the command for your CUDA version.
+# See the setup instructions below before installing this file.
+
+# API server
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+
+# Model loading and ML
 huggingface_hub
+python-dotenv
+numpy
+scipy
+Pillow
+torch
+torchvision
+
+# Voice transcription / audio processing
+groq
+soundfile
+
+# StyleGAN2-ADA runtime dependencies
+click
+requests
+tqdm
+imageio
+imageio-ffmpeg
